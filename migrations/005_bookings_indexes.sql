@@ -1,0 +1,2 @@
+-- TODO: индекс для «моих броней» (WHERE user_id = $1 ORDER BY starts_at): ведущая колонка — user_id.
+-- TODO: индекс для броней за день (WHERE starts_at >= $1 AND starts_at < $2): ведущая колонка — starts_at.
