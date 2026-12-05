@@ -26,7 +26,7 @@ const failed = results.filter((r) => r.status === 'rejected').length;
 С `forEach(async …)` такая рассылка «завершается» мгновенно, а реальные ошибки всплывают позже и роняют сервер посреди чужих запросов. Найти их источник по логу очень трудно.
 
 ## Практика
-Продолжаем с того места, где остановились. В `src/process-all.ts` замени `forEach(async …)`, чтобы `processAll` дожидалась каждого элемента и раскладывала результаты по `ok` и `failed`.
+В `src/process-all.ts` замени `forEach(async …)`, чтобы `processAll` дожидалась каждого элемента и раскладывала результаты по `ok` и `failed`.
 
 ## Что должно быть в коде
 - [ ] `processAll(items, worker)` возвращает `Promise<{ ok, failed }>`
