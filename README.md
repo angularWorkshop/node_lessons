@@ -5,7 +5,7 @@
 - Маршрут — `app.get(path, handler)`, `app.post(…)` и так далее. Параметры пути лежат в `request.params`, тело — в `request.body`, заголовки — в `request.headers`.
 - Из `async`-обработчика можно просто вернуть объект: Fastify сам поставит `200`, `content-type: application/json` и `Content-Length`. Нужен другой статус или заголовок — используй `reply.code(201).header('location', …).send(room)` и верни результат `send`.
 - JSON-тело Fastify разбирает сам. Чужой `Content-Type` даёт `415`, тело больше 1 МБ — `413`, битый JSON — `400`. `readJson` из S2 больше не нужен.
-- `throw` внутри обработчика попадает в `app.setErrorHandler`. Там уже лежит временный обработчик (`src/errors.ts`): он держит формат `{ error: { code, message, details } }` из S2. В теме 13 мы его доделаем.
+- `throw` внутри обработчика попадает в `app.setErrorHandler`. Там уже лежит временный обработчик (`src/errors.ts`): он держит формат `{ error: { code, message, details } }` из S2. Доделаешь его в теме 13.
 - `buildApp()` — фабрика без `listen()`. Тесты зовут `app.inject()`: запрос проходит весь путь Fastify, но без сети и без порта.
 
 ## Небольшой пример
@@ -25,7 +25,7 @@ app.delete<{ Params: { id: string } }>('/rooms/:id', async (request, reply) => {
 Generic `<{ Params: … }>` подсказывает TypeScript, что лежит в `request.params`.
 
 ## Почему это полезно
-Код стал короче, а контракт API не поменялся: те же статусы, `Location`, формат ошибок, конверт списка. Именно так переезжают на фреймворк в реальных проектах. Сначала переносишь поведение и закрепляешь его тестами, потом пользуешься возможностями нового инструмента. `inject()` из Fastify — тот же `light-my-request`, которым мы тестировали S2.
+Код стал короче, а контракт API не поменялся: те же статусы, `Location`, формат ошибок, конверт списка. На фреймворк обычно так и переезжают: сначала переносишь поведение и закрепляешь его тестами, потом начинаешь пользоваться новыми возможностями. `inject()` в Fastify — тот же `light-my-request`, через который шли тесты S2.
 
 ## Практика
 В `src/app.ts` уже переехал `GET /rooms`. Перенеси остальные маршруты из S2: `GET /rooms/:id`, `POST /rooms` (с `Location` и `Idempotency-Key`), `PUT`, `PATCH` и `DELETE /rooms/:id`. Запусти `npm run dev` и попробуй `curl -i localhost:3000/rooms/1`.
