@@ -6,7 +6,7 @@
 
 - **DTO** — обычный класс с полями: `name: string`, `capacity: number`. Он же служит типом параметра `@Body() dto: CreateRoomDto`.
 - Правила вешаются на поля: `@IsString()`, `@Length(1, 100)`, `@IsInt()`, `@Min(1)`, `@IsOptional()`… Неверное поле — сообщение в ответе.
-- **ValidationPipe** включается глобально в `configureApp`: `app.useGlobalPipes(new ValidationPipe({...}))`. Он берёт тип параметра (снова метаданные!), превращает JSON в экземпляр DTO и прогоняет проверки.
+- **ValidationPipe** включается глобально в `configureApp`: `app.useGlobalPipes(new ValidationPipe({...}))`. Он берёт тип параметра из тех же метаданных, превращает JSON в экземпляр DTO и прогоняет проверки.
 - Опции, которые стоит включать всегда:
   - `whitelist: true` — выкидывать поля без декораторов;
   - `forbidNonWhitelisted: true` — вместо тихого выкидывания отвечать `400` («property isAdmin should not exist»);
@@ -29,11 +29,11 @@ export class CreateUserDto {
 register(@Body() dto: CreateUserDto) { ... }
 ```
 
-`{ "email": "nope" }` получит `400` и `message: ["email must be an email", "password must be longer than or equal to 8 characters", ...]` — контроллер даже не вызовется.
+`{ "email": "nope" }` получит `400` и `message: ["email must be an email", "password must be longer than or equal to 8 characters", ...]`. Контроллер даже не вызовется.
 
 ## Почему это полезно
 
-Один класс — и тип для TypeScript, и правила проверки, и (в теме 7) схема для Swagger. Не нужно держать в синхроне интерфейс и JSON Schema. А `forbidNonWhitelisted` закрывает целый класс уязвимостей: никто не пришлёт `{ "role": "admin" }` в регистрацию, рассчитывая, что сервис сложит тело в базу целиком.
+Один класс — и тип для TypeScript, и правила проверки, и (в теме 7) схема для Swagger. Не нужно держать в синхроне интерфейс и JSON Schema. `forbidNonWhitelisted` закрывает целую категорию дыр: `{ "role": "admin" }` в регистрации будет отклонён и не попадёт в базу, даже если сервис сохраняет тело целиком.
 
 ## Практика
 
