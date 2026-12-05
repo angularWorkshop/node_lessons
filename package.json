@@ -1,0 +1,21 @@
+{
+  "name": "edutec-backend-node-t07-e03-rooms-crud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "start": "tsx server.ts",
+    "test": "node --import tsx .edutec/runner.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "light-my-request": "6.8.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
