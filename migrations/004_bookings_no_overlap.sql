@@ -1,0 +1,4 @@
+-- TODO: запрети пересекающиеся брони одной комнаты.
+--   1. Подключи расширение btree_gist (CREATE EXTENSION IF NOT EXISTS …).
+--   2. Добавь к bookings ограничение bookings_no_overlap:
+--      EXCLUDE USING gist — тот же room_id (=) и пересекающийся tstzrange(starts_at, ends_at) (&&).
