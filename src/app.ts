@@ -1,0 +1,77 @@
+import Fastify, { type FastifyInstance } from 'fastify';
+import type { BookingsRepository } from './bookings.repository.ts';
+import { bookingBodySchema, bookingsQuerySchema, type BookingBody } from './bookings.ts';
+import { badRequest, notFound, registerErrorHandler } from './errors.ts';
+import type { RoomsRepo } from './rooms.repository.ts';
+import { roomsQuerySchema, type NewRoom, type RoomsQuery } from './rooms.ts';
+
+const idParams = {
+  type: 'object',
+  required: ['id'],
+  properties: { id: { type: 'integer', minimum: 1 } },
+} as const;
+
+const roomBody = {
+  type: 'object',
+  required: ['name', 'capacity'],
+  additionalProperties: false,
+  properties: {
+    name: { type: 'string', minLength: 1, maxLength: 100 },
+    capacity: { type: 'integer', minimum: 1, maximum: 1000 },
+  },
+} as const;
+
+/** Всё, от чего зависит приложение. Кто собирает — тот и решает, настоящее оно или подделка. */
+export interface AppDeps {
+  roomsRepo: RoomsRepo;
+  bookingsRepo: Pick<BookingsRepository, 'list' | 'create'>;
+}
+
+/**
+ * Фабрика приложения: собирает Fastify-инстанс, но НЕ слушает порт.
+ * Зависимости приходят снаружи (server.ts — настоящие, тесты — какие нужно):
+ * приложение не знает ни про PGlite, ни про то, откуда взялся репозиторий.
+ */
+export function buildApp(deps: AppDeps, options: { logger?: boolean } = {}): FastifyInstance {
+  const app = Fastify({ logger: options.logger ?? false });
+  registerErrorHandler(app);
+  const rooms = deps.roomsRepo;
+
+  app.get('/health', async () => ({ status: 'ok' }));
+
+  app.get<{ Querystring: RoomsQuery }>('/rooms', { schema: { querystring: roomsQuerySchema } }, async (request) =>
+    rooms.list(request.query),
+  );
+
+  app.get<{ Params: { id: number } }>('/rooms/:id', { schema: { params: idParams } }, async (request) => {
+    const room = await rooms.findById(request.params.id);
+    if (!room) throw notFound(`Room ${request.params.id} not found`);
+    return room;
+  });
+
+  app.post<{ Body: NewRoom }>('/rooms', { schema: { body: roomBody } }, async (request, reply) => {
+    const room = await rooms.create(request.body);
+    return reply.code(201).header('location', `/rooms/${room.id}`).send(room);
+  });
+
+  app.delete<{ Params: { id: number } }>('/rooms/:id', { schema: { params: idParams } }, async (request, reply) => {
+    if (!(await rooms.delete(request.params.id))) throw notFound(`Room ${request.params.id} not found`);
+    return reply.code(204).send();
+  });
+
+  app.get<{ Querystring: { roomId?: number } }>('/bookings', { schema: { querystring: bookingsQuerySchema } }, async (request) =>
+    deps.bookingsRepo.list(request.query),
+  );
+
+  app.post<{ Body: BookingBody }>('/bookings', { schema: { body: bookingBodySchema } }, async (request, reply) => {
+    const startsAt = new Date(request.body.startsAt);
+    const endsAt = new Date(request.body.endsAt);
+    if (endsAt <= startsAt) {
+      throw badRequest('Invalid body', [{ field: 'endsAt', message: 'must be after startsAt' }]);
+    }
+    const booking = await deps.bookingsRepo.create({ roomId: request.body.roomId, userId: request.body.userId, title: request.body.title, startsAt, endsAt });
+    return reply.code(201).header('location', `/bookings/${booking.id}`).send(booking);
+  });
+
+  return app;
+}
