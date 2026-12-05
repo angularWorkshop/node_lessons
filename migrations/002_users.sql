@@ -1,0 +1,7 @@
+-- TODO: создай таблицу users.
+--   id         — как в rooms: identity GENERATED ALWAYS, первичный ключ
+--   email      — текст, обязательный, похож на адрес: CHECK (email LIKE '%_@_%')
+--   role       — текст, обязательный, по умолчанию 'user', допустимы только 'user' и 'admin'
+--   created_at — timestamptz, обязательный, по умолчанию now()
+-- TODO: уникальный индекс users_email_lower_key по lower(email),
+--       чтобы anna@example.com и Anna@Example.com считались одним адресом.
