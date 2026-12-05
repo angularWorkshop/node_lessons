@@ -27,7 +27,7 @@ for await (const chunk of req) {
 `Location` позволяет клиенту сразу перейти к созданной комнате, не угадывая её id.
 
 ## Практика
-Продолжаем с того места, где остановились: допиши `readJson(req)` в `src/http.ts` и маршрут `POST /rooms` в `src/app.ts`. Руками проверь так: `npm run dev`, затем `curl -i -X POST http://localhost:3000/rooms -H 'content-type: application/json' -d '{"name":"Дельта","capacity":6}'`.
+Допиши `readJson(req)` в `src/http.ts` и маршрут `POST /rooms` в `src/app.ts`. Руками проверь так: `npm run dev`, затем `curl -i -X POST http://localhost:3000/rooms -H 'content-type: application/json' -d '{"name":"Дельта","capacity":6}'`.
 
 ## Что должно быть в коде
 - [ ] `readJson(req, limit = BODY_LIMIT)` в `src/http.ts` с проверками 415, 413 и `INVALID_JSON`
