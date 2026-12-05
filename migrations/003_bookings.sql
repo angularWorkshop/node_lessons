@@ -1,0 +1,8 @@
+-- TODO: создай таблицу bookings.
+--   id         — identity GENERATED ALWAYS, первичный ключ
+--   room_id    — обязательная ссылка на rooms (id); комнату с бронями удалить нельзя (ON DELETE RESTRICT)
+--   user_id    — обязательная ссылка на users (id); удалили пользователя — удалились его брони (ON DELETE CASCADE)
+--   title      — текст, обязательный
+--   starts_at, ends_at — timestamptz, обязательные
+--   created_at — timestamptz, обязательный, по умолчанию now()
+-- TODO: ограничение bookings_time_check: конец строго позже начала.
