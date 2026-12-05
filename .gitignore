@@ -1,0 +1,6 @@
+node_modules
+.edutec-ready
+.edutec-result.json
+.env
+access.log
+errors.log
