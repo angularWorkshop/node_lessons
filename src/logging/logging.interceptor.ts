@@ -2,7 +2,7 @@ import { Injectable, type CallHandler, type ExecutionContext, type NestIntercept
 import type { Observable } from 'rxjs';
 
 /**
- * TODO: интерсептор логирования (как хуки onRequest/onResponse из S3).
+ * TODO: interceptor логирования (как хуки onRequest/onResponse из S3).
  *
  * Внедри журнал: constructor(@Inject(REQUEST_LOG) private readonly log: RequestLog) {}
  *

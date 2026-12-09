@@ -7,7 +7,7 @@ import { RoomsController } from './rooms.controller.ts';
   providers: [
     // useFactory, а не useValue: [] — литерал в декораторе один на все экземпляры приложения.
     { provide: REQUEST_LOG, useFactory: (): RequestLog => [] },
-    // TODO: подключи интерсептор глобально: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor }
+    // TODO: подключи interceptor глобально: { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor }
     //       (APP_INTERCEPTOR — из '@nestjs/core')
   ],
 })
