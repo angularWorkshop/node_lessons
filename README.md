@@ -34,7 +34,7 @@ E2E-тесты фиксируют **контракт**: статусы, форм
 
 ## Практика
 
-Приложение из темы 4 (логин, глобальный guard, брони с владельцем) готово. В `spec/bookings.e2e-spec.ts` настроены приложение, токены и первый тест. Допиши e2e-тесты по TODO. Запустить только свой spec: `node --import ./.edutec/ts-loader.mjs --test spec/bookings.e2e-spec.ts`.
+Приложение из темы 41 (логин, глобальный guard, брони с владельцем) готово. В `spec/bookings.e2e-spec.ts` настроены приложение, токены и первый тест. Допиши e2e-тесты по TODO. Запустить только свой spec: `node --import ./.edutec/ts-loader.mjs --test spec/bookings.e2e-spec.ts`.
 
 ## Что должно быть
 
