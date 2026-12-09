@@ -73,7 +73,7 @@ export async function buildApp(options?: AppOptions): Promise<App>;
 
 ```ts
 type Role = 'user' | 'admin';
-interface User    { id: number; email: string; role: Role }                    // ровно эти поля, без хеша
+interface User    { id: number; email: string; role: Role }                    // ровно эти поля, без хэша
 interface Room    { id: number; name: string; capacity: number; equipment: string[] }
 interface Booking { id: number; roomId: number; userId: number; title: string; startsAt: string; endsAt: string }
 ```
@@ -126,7 +126,7 @@ interface Booking { id: number; roomId: number; userId: number; title: string; s
 - `roomId` — положительное целое; `title` — строка 1..200; `startsAt`, `endsAt` — даты ISO 8601 с часовым поясом; `endsAt > startsAt`, иначе `400`;
 - комнаты нет → `404`;
 - время пересекается с другой бронью **той же** комнаты → `409`. Интервалы полуоткрытые `[startsAt, endsAt)`: бронь 10:00–11:00 и бронь 11:00–12:00 **не** пересекаются;
-- защита от пересечений — **в базе** (`EXCLUDE USING gist (room_id WITH =, tstzrange(starts_at, ends_at) WITH &&)`, расширение `btree_gist`, код ошибки `23P01` → `409`) и/или проверка + вставка в одной транзакции. Сьют шлёт две пересекающиеся брони **одновременно** (`Promise.all`) и ждёт ровно один `201` и один `409`.
+- защита от пересечений — **в базе** (`EXCLUDE USING gist (room_id WITH =, tstzrange(starts_at, ends_at) WITH &&)`, расширение `btree_gist`, код ошибки `23P01` → `409`) и/или проверка + вставка в одной транзакции. Сьют шлёт три пересекающиеся брони **одновременно** (`Promise.all`) и ждёт ровно один `201` и два `409`.
 
 ## 4. Что проверяет сьют (кратко)
 
