@@ -1,7 +1,9 @@
-# Backend на Node.js — упражнения edutec
+# Уроки курса «Backend на Node.js» на edutec
 
-Каждое упражнение — две ветки: `lesson-…` (стартовый код, открывается в StackBlitz) и `answer-…` (эталонное решение).
-Тесты запускаются автоматически после загрузки StackBlitz (`npm test`).
+> Это практика к курсу **[«Backend на Node.js» на edutec](https://courses.edutec.it.com/node/home)**. Теория, задания и встроенный редактор — на платформе: [courses.edutec.it.com](https://courses.edutec.it.com).
+
+У каждого упражнения две ветки: `lesson-…` — стартовый код, он открывается в StackBlitz; `answer-…` — эталонное решение.
+Тесты запускаются сами после загрузки StackBlitz.
 
 ## Раздел 1. Node изнутри
 
