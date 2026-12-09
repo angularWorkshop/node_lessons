@@ -73,7 +73,7 @@ describe('пересечения', () => {
     assert.equal((await api.booking(boris.token, other.id, at(6, 10), at(6, 11))).statusCode, 201);
   });
 
-  it('две пересекающиеся брони одновременно → ровно один 201 и один 409', async () => {
+  it('три пересекающиеся брони одновременно → ровно один 201 и два 409', async () => {
     const room = await api.room(admin);
     const results = await Promise.all([
       api.booking(anna.token, room.id, at(7, 10), at(7, 12)),
