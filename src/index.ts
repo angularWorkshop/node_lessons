@@ -1,6 +1,6 @@
 /**
  * Точка входа: читает .env (если есть), накладывает поверх process.env и печатает итоговый конфиг.
- * Запуск: npm run dev. Попробуйте: PORT=abc npm run dev — процесс должен упасть с понятной ошибкой.
+ * Запуск: npm run dev. Проверки значений (например, PORT=abc) появятся в следующем упражнении.
  */
 import { readFile } from 'node:fs/promises';
 import { ConfigError, loadConfig } from './config.ts';
